@@ -5,46 +5,53 @@
 <p>No packages yet. Upload one with <code>filepack upload</code>.</p>
 %% } else {
 %%   let sections = self.sections();
-<nav class=drawer-tabs aria-label='Media categories'>
-%%   for section in sections.keys() {
-  <a href='#{{ section }}'>{{ section }}</a>
+<div class=drawer-tabs role=group aria-label='Filter packages by media type' hidden>
+  <button type=button data-category='' aria-pressed=true>All Types <span>{{ self.packages.len() }}</span></button>
+%%   for (section, packages) in &sections {
+  <button type=button data-category='{{ section }}' aria-pressed=false>{{ section }} <span>{{ packages.len() }}</span></button>
 %%   }
-</nav>
-<div class=catalogue-drawer>
+</div>
+<section class='catalogue-drawer collection-drawer' aria-labelledby=drawer-label>
+  <header class=drawer-rail>
+    <h2 class=inset-label id=drawer-label>General Collection</h2>
+    <span id=drawer-count role=status>{{ Count::new(self.packages.len(), "package") }}</span>
+  </header>
+  <ul class=file-cards role=list>
 %%   for (section, packages) in sections {
-  <section id='{{ section }}' aria-labelledby='label-{{ section }}'>
-    <header class=drawer-rail>
-      <h2 class=inset-label id='label-{{ section }}'>{{ section }}</h2>
-      <span>{{ Count::new(packages.len(), "package") }}</span>
-    </header>
-    <ul class=file-cards role=list>
 %%     for package in packages {
-      <li>
-        <a class=file-card href=/package/{{ package.number }}>
+    <li data-category='{{ section }}'>
+      <a class=file-card href=/package/{{ package.number }}>
+        <span class=card-code>
+          <span>Package {{ package.number }}</span>
+          <span class=kind>{{ section }}</span>
+        </span>
+        <span class=card-body>
           <span class=art-mount aria-hidden=true>
 %%       if package.artwork {
             <img alt='' loading=lazy src=/artwork/{{ package.fingerprint }}/thumbnail>
 %%       }
           </span>
           <span class=card-label>
-            <span class=record-number>Package {{ package.number }}</span>
             <strong>{{ package.title.unwrap_or(UNTITLED_PACKAGE) }}</strong>
 %%       if let Some(creator) = package.creator {
             <span class=creator>{{ creator }}</span>
 %%       }
           </span>
-          <span class=card-footer>
+        </span>
+        <span class=card-footer>
 %%       if let Some(year) = package.year {
-            <span>{{ year }}</span>
+          <span class=year>{{ year }}</span>
+          <span aria-hidden=true>·</span>
 %%       }
-            <span>{{ Count::new(package.totals.files, "file") }}</span>
-            <span>{{ format_size(package.totals.file_size) }}</span>
-          </span>
-        </a>
-      </li>
+          <span>{{ Count::new(package.totals.files, "file") }}</span>
+          <span class=size>{{ format_size(package.totals.file_size) }}</span>
+          <span aria-hidden=true>↗</span>
+        </span>
+      </a>
+    </li>
 %%     }
-    </ul>
-  </section>
 %%   }
-</div>
+  </ul>
+  <div class=drawer-bottom aria-hidden=true><span></span></div>
+</section>
 %% }

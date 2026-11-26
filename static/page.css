@@ -341,10 +341,22 @@ body > header > nav {
   }
 
   a:first-child {
+    align-items: center;
     color: var(--text);
+    display: inline-flex;
     font-size: 1.5rem;
     font-weight: 650;
+    gap: 0.45rem;
     letter-spacing: -0.04em;
+
+    &::before {
+      background: url("/static/filepack-mark.svg") center / contain no-repeat;
+      content: "";
+      filter: drop-shadow(0 1px 0 #000);
+      flex: none;
+      height: 1.5rem;
+      width: 1.35rem;
+    }
   }
 
   a[aria-current=page] {

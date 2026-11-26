@@ -78,6 +78,10 @@ impl Page for HomeHtml {
     Some("catalogue")
   }
 
+  fn script(&self) -> Option<&'static str> {
+    Some("/static/home.js")
+  }
+
   fn stylesheet(&self) -> Option<&'static str> {
     Some("/static/home.css")
   }
@@ -156,81 +160,83 @@ mod tests {
           <header class=catalogue-heading>
             <h1>Field Catalogue</h1>
           </header>
-          <nav class=drawer-tabs aria-label='Media categories'>
-            <a href='#Audio'>Audio</a>
-            <a href='#Web'>Web</a>
-            <a href='#Other'>Other</a>
-          </nav>
-          <div class=catalogue-drawer>
-            <section id='Audio' aria-labelledby='label-Audio'>
-              <header class=drawer-rail>
-                <h2 class=inset-label id='label-Audio'>Audio</h2>
-                <span>1 package</span>
-              </header>
-              <ul class=file-cards role=list>
-                <li>
-                  <a class=file-card href=/package/2>
+          <div class=drawer-tabs role=group aria-label='Filter packages by media type' hidden>
+            <button type=button data-category='' aria-pressed=true>All Types <span>3</span></button>
+            <button type=button data-category='Audio' aria-pressed=false>Audio <span>1</span></button>
+            <button type=button data-category='Web' aria-pressed=false>Web <span>1</span></button>
+            <button type=button data-category='Other' aria-pressed=false>Other <span>1</span></button>
+          </div>
+          <section class='catalogue-drawer collection-drawer' aria-labelledby=drawer-label>
+            <header class=drawer-rail>
+              <h2 class=inset-label id=drawer-label>General Collection</h2>
+              <span id=drawer-count role=status>3 packages</span>
+            </header>
+            <ul class=file-cards role=list>
+              <li data-category='Audio'>
+                <a class=file-card href=/package/2>
+                  <span class=card-code>
+                    <span>Package 2</span>
+                    <span class=kind>Audio</span>
+                  </span>
+                  <span class=card-body>
                     <span class=art-mount aria-hidden=true>
                       <img alt='' loading=lazy src=/artwork/{fingerprint}/thumbnail>
                     </span>
                     <span class=card-label>
-                      <span class=record-number>Package 2</span>
                       <strong>bar</strong>
                       <span class=creator>foo</span>
                     </span>
-                    <span class=card-footer>
-                      <span>0 files</span>
-                      <span>0 B</span>
-                    </span>
-                  </a>
-                </li>
-              </ul>
-            </section>
-            <section id='Web' aria-labelledby='label-Web'>
-              <header class=drawer-rail>
-                <h2 class=inset-label id='label-Web'>Web</h2>
-                <span>1 package</span>
-              </header>
-              <ul class=file-cards role=list>
-                <li>
-                  <a class=file-card href=/package/1>
+                  </span>
+                  <span class=card-footer>
+                    <span>0 files</span>
+                    <span class=size>0 B</span>
+                    <span aria-hidden=true>↗</span>
+                  </span>
+                </a>
+              </li>
+              <li data-category='Web'>
+                <a class=file-card href=/package/1>
+                  <span class=card-code>
+                    <span>Package 1</span>
+                    <span class=kind>Web</span>
+                  </span>
+                  <span class=card-body>
                     <span class=art-mount aria-hidden=true>
                     </span>
                     <span class=card-label>
-                      <span class=record-number>Package 1</span>
                       <strong>baz</strong>
                     </span>
-                    <span class=card-footer>
-                      <span>0 files</span>
-                      <span>0 B</span>
-                    </span>
-                  </a>
-                </li>
-              </ul>
-            </section>
-            <section id='Other' aria-labelledby='label-Other'>
-              <header class=drawer-rail>
-                <h2 class=inset-label id='label-Other'>Other</h2>
-                <span>1 package</span>
-              </header>
-              <ul class=file-cards role=list>
-                <li>
-                  <a class=file-card href=/package/0>
+                  </span>
+                  <span class=card-footer>
+                    <span>0 files</span>
+                    <span class=size>0 B</span>
+                    <span aria-hidden=true>↗</span>
+                  </span>
+                </a>
+              </li>
+              <li data-category='Other'>
+                <a class=file-card href=/package/0>
+                  <span class=card-code>
+                    <span>Package 0</span>
+                    <span class=kind>Other</span>
+                  </span>
+                  <span class=card-body>
                     <span class=art-mount aria-hidden=true>
                     </span>
                     <span class=card-label>
-                      <span class=record-number>Package 0</span>
                       <strong>Untitled package</strong>
                     </span>
-                    <span class=card-footer>
-                      <span>0 files</span>
-                      <span>0 B</span>
-                    </span>
-                  </a>
-                </li>
-              </ul>
-            </section>
-          </div>
+                  </span>
+                  <span class=card-footer>
+                    <span>0 files</span>
+                    <span class=size>0 B</span>
+                    <span aria-hidden=true>↗</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <div class=drawer-bottom aria-hidden=true><span></span></div>
+          </section>
         ",
         fingerprint = Fingerprint::EXAMPLE,
       )),
