@@ -21,20 +21,23 @@ struct Package<'a> {
 
 impl PackagesHtml {
   fn header(&self, sort: Sort) -> Trusted<String> {
-    let order = if sort == self.sort {
-      self.order.toggle()
-    } else {
-      Order::default()
-    };
-
     let class = match sort {
       Sort::Files | Sort::Size => " class=right",
       Sort::Creator | Sort::Media | Sort::Title | Sort::Year => "",
     };
+    let direction = if sort == self.sort {
+      match self.order {
+        Order::Ascending => " aria-sort=ascending",
+        Order::Descending => " aria-sort=descending",
+      }
+    } else {
+      ""
+    };
 
-    let path = Self::path(sort, order);
-
-    Trusted(format!("<th{class}><a href={path}>{sort}</a></th>"))
+    Trusted(format!(
+      "<th role=columnheader scope=col{class}{direction}><span class=ledger-label>{sort}</span>{}</th>",
+      self.sort_link(sort).0
+    ))
   }
 
   fn packages(&self) -> impl Iterator<Item = Package<'_>> {
@@ -81,9 +84,29 @@ impl PackagesHtml {
       format!("/packages?{}", params.join("&"))
     }
   }
+
+  fn sort_link(&self, sort: Sort) -> Trusted<String> {
+    let (order, indicator) = if sort == self.sort {
+      (
+        self.order.toggle(),
+        match self.order {
+          Order::Ascending => "<span aria-label=ascending> ↑</span>",
+          Order::Descending => "<span aria-label=descending> ↓</span>",
+        },
+      )
+    } else {
+      (Order::default(), "")
+    };
+    let path = Self::path(sort, order).replace('&', "&amp;");
+    Trusted(format!("<a href='{path}'>{sort}{indicator}</a>"))
+  }
 }
 
 impl Page for PackagesHtml {
+  fn class(&self) -> Option<&'static str> {
+    Some("catalogue")
+  }
+
   fn stylesheet(&self) -> Option<&'static str> {
     Some("/static/packages.css")
   }
@@ -137,39 +160,50 @@ mod tests {
       .to_string(),
       unindent(&format!(
         "
-          <header>
+          <header class=catalogue-heading>
             <h1>Packages</h1>
           </header>
-          <table>
-            <thead>
-              <tr>
-                <th><a href=/packages?order=descending>title</a></th>
-                <th><a href=/packages?sort=creator>creator</a></th>
-                <th><a href=/packages?sort=year>year</a></th>
-                <th><a href=/packages?sort=media>media</a></th>
-                <th class=right><a href=/packages?sort=files>files</a></th>
-                <th class=right><a href=/packages?sort=size>size</a></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><a href=/package/0>bar</a></td>
-                <td>foo</td>
-                <td>2024</td>
-                <td>audio</td>
-                <td class=right><a href=/directory/{hash}>2</a></td>
-                <td class=right>1.5 KiB</td>
-              </tr>
-              <tr>
-                <td><a href=/package/1><code>{fingerprint}</code></a></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td class=right><a href=/directory/{hash}>0</a></td>
-                <td class=right>0 B</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class=catalogue-drawer>
+            <div class=\"drawer-rail package-sort\">
+              <span class=inset-label>Sort by</span>
+              <a href='/packages?order=descending'>title<span aria-label=ascending> ↑</span></a>
+              <a href='/packages?sort=creator'>creator</a>
+              <a href='/packages?sort=year'>year</a>
+              <a href='/packages?sort=media'>media</a>
+              <a href='/packages?sort=files'>files</a>
+              <a href='/packages?sort=size'>size</a>
+            </div>
+            <table class=package-ledger role=table aria-label=Packages>
+              <thead role=rowgroup>
+                <tr role=row>
+                  <th role=columnheader scope=col aria-sort=ascending><span class=ledger-label>title</span><a href='/packages?order=descending'>title<span aria-label=ascending> ↑</span></a></th>
+                  <th role=columnheader scope=col><span class=ledger-label>creator</span><a href='/packages?sort=creator'>creator</a></th>
+                  <th role=columnheader scope=col><span class=ledger-label>year</span><a href='/packages?sort=year'>year</a></th>
+                  <th role=columnheader scope=col><span class=ledger-label>media</span><a href='/packages?sort=media'>media</a></th>
+                  <th role=columnheader scope=col class=right><span class=ledger-label>files</span><a href='/packages?sort=files'>files</a></th>
+                  <th role=columnheader scope=col class=right><span class=ledger-label>size</span><a href='/packages?sort=size'>size</a></th>
+                </tr>
+              </thead>
+              <tbody role=rowgroup>
+                <tr role=row>
+                  <td role=cell><a href=/package/0>bar</a></td>
+                  <td role=cell><span class=ledger-label aria-hidden=true>Creator</span>foo</td>
+                  <td role=cell><span class=ledger-label aria-hidden=true>Year</span>2024</td>
+                  <td role=cell><span class=ledger-label aria-hidden=true>Media</span>audio</td>
+                  <td role=cell class=right><span class=ledger-label aria-hidden=true>Files</span><a href=/directory/{hash}>2</a></td>
+                  <td role=cell class=right><span class=ledger-label aria-hidden=true>Size</span>1.5 KiB</td>
+                </tr>
+                <tr role=row>
+                  <td role=cell><a href=/package/1><code>{fingerprint}</code></a></td>
+                  <td role=cell><span class=ledger-label aria-hidden=true>Creator</span>–</td>
+                  <td role=cell><span class=ledger-label aria-hidden=true>Year</span>–</td>
+                  <td role=cell><span class=ledger-label aria-hidden=true>Media</span>–</td>
+                  <td role=cell class=right><span class=ledger-label aria-hidden=true>Files</span><a href=/directory/{hash}>0</a></td>
+                  <td role=cell class=right><span class=ledger-label aria-hidden=true>Size</span>0 B</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         ",
         fingerprint = Fingerprint::EXAMPLE,
         hash = Hash::from(fingerprint),
@@ -188,23 +222,35 @@ mod tests {
       .to_string(),
       unindent(
         "
-          <header>
+          <header class=catalogue-heading>
             <h1>Packages</h1>
           </header>
-          <table>
-            <thead>
-              <tr>
-                <th><a href=/packages>title</a></th>
-                <th><a href=/packages?sort=creator>creator</a></th>
-                <th><a href=/packages?sort=year>year</a></th>
-                <th><a href=/packages?sort=media>media</a></th>
-                <th class=right><a href=/packages?sort=files>files</a></th>
-                <th class=right><a href=/packages?sort=size>size</a></th>
-              </tr>
-            </thead>
-            <tbody>
-            </tbody>
-          </table>
+          <div class=catalogue-drawer>
+            <div class=\"drawer-rail package-sort\">
+              <span class=inset-label>Sort by</span>
+              <a href='/packages'>title</a>
+              <a href='/packages?sort=creator'>creator</a>
+              <a href='/packages?sort=year'>year</a>
+              <a href='/packages?sort=media'>media</a>
+              <a href='/packages?sort=files'>files</a>
+              <a href='/packages?sort=size'>size<span aria-label=descending> ↓</span></a>
+            </div>
+            <p class=empty-packages>No packages yet. Upload one with <code>filepack upload</code>.</p>
+            <table class=package-ledger role=table aria-label=Packages>
+              <thead role=rowgroup>
+                <tr role=row>
+                  <th role=columnheader scope=col><span class=ledger-label>title</span><a href='/packages'>title</a></th>
+                  <th role=columnheader scope=col><span class=ledger-label>creator</span><a href='/packages?sort=creator'>creator</a></th>
+                  <th role=columnheader scope=col><span class=ledger-label>year</span><a href='/packages?sort=year'>year</a></th>
+                  <th role=columnheader scope=col><span class=ledger-label>media</span><a href='/packages?sort=media'>media</a></th>
+                  <th role=columnheader scope=col class=right><span class=ledger-label>files</span><a href='/packages?sort=files'>files</a></th>
+                  <th role=columnheader scope=col class=right aria-sort=descending><span class=ledger-label>size</span><a href='/packages?sort=size'>size<span aria-label=descending> ↓</span></a></th>
+                </tr>
+              </thead>
+              <tbody role=rowgroup>
+              </tbody>
+            </table>
+          </div>
         ",
       ),
     );

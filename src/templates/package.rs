@@ -121,6 +121,10 @@ impl PackageHtml {
 }
 
 impl Page for PackageHtml {
+  fn class(&self) -> Option<&'static str> {
+    Some("catalogue")
+  }
+
   fn next(&self) -> Option<String> {
     self.next.map(|number| format!("/package/{number}"))
   }
@@ -245,7 +249,12 @@ mod tests {
       .to_string(),
       unindent(&format!(
         "
-          <dl>
+          <a class=package-back href=/packages>← Packages</a>
+          <section class=package-folder aria-labelledby=package-title>
+            <span class=folder-tab>Package record</span>
+            <h1 id=package-title>Untitled package</h1>
+            <div class=package-record>
+              <dl>
             <div>
               <dt>number</dt>
               <dd>
@@ -343,6 +352,10 @@ mod tests {
             </div>
           </dl>
 
+            </div>
+          </section>
+          <section class=package-contents aria-labelledby=contents-title>
+            <h2 id=contents-title>Contents</h2>
           <ol>
             <li>
               <a href=/package/{fingerprint}/item/1>foo</a>
@@ -353,6 +366,7 @@ mod tests {
               <time datetime=PT0M1S>0:01</time>
             </li>
           </ol>
+          </section>
         ",
         directory = Hash::from(Fingerprint::EXAMPLE.parse::<Fingerprint>().unwrap()),
         fingerprint = Fingerprint::EXAMPLE,
@@ -400,7 +414,12 @@ mod tests {
       .to_string(),
       unindent(&format!(
         "
-          <dl>
+          <a class=package-back href=/packages>← Packages</a>
+          <section class=package-folder aria-labelledby=package-title>
+            <span class=folder-tab>Package record</span>
+            <h1 id=package-title>Untitled package</h1>
+            <div class=package-record>
+              <dl>
             <div>
               <dt>number</dt>
               <dd>
@@ -464,6 +483,10 @@ mod tests {
             </div>
           </dl>
 
+            </div>
+          </section>
+          <section class=package-contents aria-labelledby=contents-title>
+            <h2 id=contents-title>Contents</h2>
           <ol>
             <li>
               <a href=/package/{fingerprint}/item/1>foo</a>
@@ -474,6 +497,7 @@ mod tests {
               <time datetime=PT5124095576030431H0M15S>5124095576030431:00:15</time>
             </li>
           </ol>
+          </section>
         ",
         directory = Hash::from(Fingerprint::EXAMPLE.parse::<Fingerprint>().unwrap()),
         fingerprint = Fingerprint::EXAMPLE,
@@ -562,7 +586,12 @@ mod tests {
       .to_string(),
       unindent(&format!(
         r#"
-          <dl>
+          <a class=package-back href=/packages>← Packages</a>
+          <section class=package-folder aria-labelledby=package-title>
+            <span class=folder-tab>Package record</span>
+            <h1 id=package-title>Untitled package</h1>
+            <div class=package-record>
+              <dl>
             <div>
               <dt>number</dt>
               <dd>
@@ -645,6 +674,10 @@ mod tests {
             </div>
           </dl>
 
+            </div>
+          </section>
+          <section class=package-contents aria-labelledby=contents-title>
+            <h2 id=contents-title>Contents</h2>
           <ul class=thumbnails role=list>
             <li style="--aspect-ratio: 2 / 1">
               <a href=/package/{fingerprint}/item/1>
@@ -669,6 +702,7 @@ mod tests {
               </a>
             </li>
           </ul>
+          </section>
         "#,
         directory = Hash::from(Fingerprint::EXAMPLE.parse::<Fingerprint>().unwrap()),
         fingerprint = Fingerprint::EXAMPLE,
@@ -722,7 +756,12 @@ mod tests {
       .to_string(),
       unindent(&format!(
         "
-          <dl>
+          <a class=package-back href=/packages>← Packages</a>
+          <section class=package-folder aria-labelledby=package-title>
+            <span class=folder-tab>Package record</span>
+            <h1 id=package-title>Untitled package</h1>
+            <div class=package-record>
+              <dl>
             <div>
               <dt>number</dt>
               <dd>
@@ -838,12 +877,17 @@ mod tests {
             </div>
           </dl>
 
+            </div>
+          </section>
+          <section class=package-contents aria-labelledby=contents-title>
+            <h2 id=contents-title>Contents</h2>
           <ol>
             <li>
               <a href=/package/0/item/1>foo</a>
               <time datetime=PT3M45S>3:45</time>
             </li>
           </ol>
+          </section>
         ",
         directory = Hash::from(Fingerprint::EXAMPLE.parse::<Fingerprint>().unwrap()),
         fingerprint = Fingerprint::EXAMPLE,
@@ -1045,7 +1089,12 @@ mod tests {
       .to_string(),
       unindent(&format!(
         "
-          <dl>
+          <a class=package-back href=/packages>← Packages</a>
+          <section class=package-folder aria-labelledby=package-title>
+            <span class=folder-tab>Package record</span>
+            <h1 id=package-title>Untitled package</h1>
+            <div class=package-record>
+              <dl>
             <div>
               <dt>number</dt>
               <dd>
@@ -1205,6 +1254,10 @@ mod tests {
             </div>
           </dl>
 
+            </div>
+          </section>
+          <section class=package-contents aria-labelledby=contents-title>
+            <h2 id=contents-title>Contents</h2>
           <table>
             <thead>
               <tr>
@@ -1220,6 +1273,7 @@ mod tests {
             </tbody>
           </table>
 
+          </section>
         ",
         directory = Hash::from(Fingerprint::EXAMPLE.parse::<Fingerprint>().unwrap()),
         fingerprint = Fingerprint::EXAMPLE,
@@ -1251,7 +1305,12 @@ mod tests {
       .to_string(),
       unindent(&format!(
         "
-          <dl>
+          <a class=package-back href=/packages>← Packages</a>
+          <section class=package-folder aria-labelledby=package-title>
+            <span class=folder-tab>Package record</span>
+            <h1 id=package-title>Untitled package</h1>
+            <div class=package-record>
+              <dl>
             <div>
               <dt>fingerprint</dt>
               <dd>
@@ -1305,6 +1364,10 @@ mod tests {
             </div>
           </dl>
 
+            </div>
+          </section>
+          <section class=package-contents aria-labelledby=contents-title>
+            <h2 id=contents-title>Contents</h2>
           <ol>
             <li>
               <a href=/package/{fingerprint}/item/1>bar</a>
@@ -1313,6 +1376,7 @@ mod tests {
               <a href=/package/{fingerprint}/item/2>Text 2</a>
             </li>
           </ol>
+          </section>
         ",
         directory = Hash::from(Fingerprint::EXAMPLE.parse::<Fingerprint>().unwrap()),
         fingerprint = Fingerprint::EXAMPLE,
@@ -1420,7 +1484,12 @@ mod tests {
       .to_string(),
       unindent(&format!(
         "
-          <dl>
+          <a class=package-back href=/packages>← Packages</a>
+          <section class=package-folder aria-labelledby=package-title>
+            <span class=folder-tab>Package record</span>
+            <h1 id=package-title>Untitled package</h1>
+            <div class=package-record>
+              <dl>
             <div>
               <dt>number</dt>
               <dd>
@@ -1484,6 +1553,10 @@ mod tests {
             </div>
           </dl>
 
+            </div>
+          </section>
+          <section class=package-contents aria-labelledby=contents-title>
+            <h2 id=contents-title>Contents</h2>
           <ol class=thumbnails role=list>
             <li style=\"--aspect-ratio: 2 / 1\">
               <a href=/package/{fingerprint}/item/1>
@@ -1517,6 +1590,7 @@ mod tests {
               </a>
             </li>
           </ol>
+          </section>
         ",
         directory = Hash::from(Fingerprint::EXAMPLE.parse::<Fingerprint>().unwrap()),
         fingerprint = Fingerprint::EXAMPLE,

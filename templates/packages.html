@@ -1,40 +1,39 @@
-<header>
+<header class=catalogue-heading>
   <h1>Packages</h1>
 </header>
-<table>
-  <thead>
-    <tr>
+<div class=catalogue-drawer>
+  <div class="drawer-rail package-sort">
+    <span class=inset-label>Sort by</span>
 %% for sort in Sort::iter() {
-      {{ self.header(sort) }}
+    {{ self.sort_link(sort) }}
 %% }
-    </tr>
-  </thead>
-  <tbody>
+  </div>
+%% if self.packages.is_empty() {
+  <p class=empty-packages>No packages yet. Upload one with <code>filepack upload</code>.</p>
+%% }
+  <table class=package-ledger role=table aria-label=Packages>
+    <thead role=rowgroup>
+      <tr role=row>
+%% for sort in Sort::iter() {
+        {{ self.header(sort) }}
+%% }
+      </tr>
+    </thead>
+    <tbody role=rowgroup>
 %% for package in self.packages() {
-    <tr>
+      <tr role=row>
 %%   if let Some(title) = package.title {
-      <td><a href=/package/{{ package.number }}>{{ title }}</a></td>
+        <td role=cell><a href=/package/{{ package.number }}>{{ title }}</a></td>
 %%   } else {
-      <td><a href=/package/{{ package.number }}><code>{{ package.fingerprint }}</code></a></td>
+        <td role=cell><a href=/package/{{ package.number }}><code>{{ package.fingerprint }}</code></a></td>
 %%   }
-%%   if let Some(creator) = package.creator {
-      <td>{{ creator }}</td>
-%%   } else {
-      <td></td>
-%%   }
-%%   if let Some(year) = package.year {
-      <td>{{ year }}</td>
-%%   } else {
-      <td></td>
-%%   }
-%%   if let Some(media) = package.media {
-      <td>{{ media }}</td>
-%%   } else {
-      <td></td>
-%%   }
-      <td class=right><a href=/directory/{{ Hash::from(package.fingerprint) }}>{{ package.files }}</a></td>
-      <td class=right>{{ format_size(package.file_size) }}</td>
-    </tr>
+        <td role=cell><span class=ledger-label aria-hidden=true>Creator</span>{% if let Some(creator) = package.creator { %}{{ creator }}{% } else { %}–{% } %}</td>
+        <td role=cell><span class=ledger-label aria-hidden=true>Year</span>{% if let Some(year) = package.year { %}{{ year }}{% } else { %}–{% } %}</td>
+        <td role=cell><span class=ledger-label aria-hidden=true>Media</span>{% if let Some(media) = package.media { %}{{ media }}{% } else { %}–{% } %}</td>
+        <td role=cell class=right><span class=ledger-label aria-hidden=true>Files</span><a href=/directory/{{ Hash::from(package.fingerprint) }}>{{ package.files }}</a></td>
+        <td role=cell class=right><span class=ledger-label aria-hidden=true>Size</span>{{ format_size(package.file_size) }}</td>
+      </tr>
 %% }
-  </tbody>
-</table>
+    </tbody>
+  </table>
+</div>

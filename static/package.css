@@ -78,3 +78,122 @@ time {
     text-shadow: none;
   }
 }
+
+.package-back {
+  display: inline-block;
+  margin-bottom: 3rem;
+}
+
+.package-folder {
+  align-items: start;
+  background: linear-gradient(110deg, #353535, #2b2b2b);
+  border: 1px solid #565656;
+  border-radius: 0.25rem 0.5rem 0.4rem 0.4rem;
+  box-shadow: inset 0 1px #ffffff12, 0 4px #1f1f1f, 0 6px #404040, 0 12px 25px #0005;
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(0.85rem, 3vw, 2rem);
+  position: relative;
+}
+
+.package-folder:has(> .artwork) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.folder-tab {
+  background: linear-gradient(#424242, #353535);
+  border: 1px solid #565656;
+  border-bottom: 0;
+  border-radius: 0.35rem 0.35rem 0 0;
+  bottom: 100%;
+  color: var(--muted);
+  font: 0.75rem/1.5 var(--mono);
+  left: 1rem;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.85rem;
+  position: absolute;
+  text-transform: uppercase;
+}
+
+.package-folder > h1 {
+  margin-bottom: 0;
+}
+
+.package-folder:has(> .artwork) > h1 {
+  grid-column: 2;
+}
+
+.package-folder > .artwork {
+  background: #292929;
+  border-color: #666;
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  box-shadow: 3px 4px #222, 4px 5px #535353, 6px 7px 12px #0006;
+  padding: 0.65rem;
+  width: min(100%, 25rem);
+
+  img {
+    background: #212121;
+    width: 100%;
+  }
+}
+
+.package-record {
+  min-width: 0;
+
+  > dl {
+    background: #272727;
+    box-shadow: inset 0 1px 5px #0005;
+    width: 100%;
+  }
+
+  dt, dd {
+    min-width: 0;
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+.package-contents {
+  margin-top: 2rem;
+
+  h2 {
+    font: 400 1.85rem var(--serif);
+  }
+
+  > ol:not(.thumbnails) li {
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem;
+  }
+}
+
+.thumbnails li {
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (width < 48rem) {
+  .package-folder:has(> .artwork) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .package-folder:has(> .artwork) > h1 {
+    grid-column: 1;
+  }
+
+  .package-folder > .artwork {
+    grid-row: 2;
+    width: min(100%, 18rem);
+  }
+
+  .package-record > dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .package-record > dl > div > dt {
+    padding-bottom: 0;
+  }
+
+  .thumbnails figcaption {
+    opacity: 1;
+  }
+}

@@ -19,7 +19,7 @@ impl Display for Section {
       Self::Media(MediaType::Text) => write!(f, "Text"),
       Self::Media(MediaType::Video) => write!(f, "Video"),
       Self::Media(MediaType::Web) => write!(f, "Web"),
-      Self::None => write!(f, "None"),
+      Self::None => write!(f, "Other"),
     }
   }
 }
@@ -30,6 +30,8 @@ struct Package<'a> {
   fingerprint: Fingerprint,
   number: u64,
   title: Option<&'a str>,
+  totals: &'a Totals,
+  year: Option<i64>,
 }
 
 impl HomeHtml {
@@ -58,6 +60,12 @@ impl HomeHtml {
           .metadata
           .as_ref()
           .and_then(|metadata| metadata.title.as_deref()),
+        totals: &summary.totals,
+        year: summary
+          .metadata
+          .as_ref()
+          .and_then(|metadata| metadata.time.as_ref())
+          .map(Time::year),
       });
     }
 
@@ -66,6 +74,10 @@ impl HomeHtml {
 }
 
 impl Page for HomeHtml {
+  fn class(&self) -> Option<&'static str> {
+    Some("catalogue")
+  }
+
   fn stylesheet(&self) -> Option<&'static str> {
     Some("/static/home.css")
   }
@@ -86,7 +98,14 @@ mod tests {
         packages: Vec::new()
       }
       .to_string(),
-      "<p>No packages yet. Upload one with <code>filepack upload</code>.</p>\n",
+      unindent(
+        "
+          <header class=catalogue-heading>
+            <h1>Field Catalogue</h1>
+          </header>
+          <p>No packages yet. Upload one with <code>filepack upload</code>.</p>
+        ",
+      ),
     );
   }
 
@@ -134,37 +153,84 @@ mod tests {
       .to_string(),
       unindent(&format!(
         "
-          <section>
-            <h2>Audio</h2>
-            <ul class=thumbnails role=list>
-              <li>
-                <a href=/package/2>
-                  <img loading=lazy src=/artwork/{fingerprint}/thumbnail>
-                </a>
-                <div class=title>bar</div>
-                <div class=creator>foo</div>
-              </li>
-            </ul>
-          </section>
-          <section>
-            <h2>Web</h2>
-            <ul class=thumbnails role=list>
-              <li>
-                <a href=/package/1>
-                </a>
-                <div class=title>baz</div>
-              </li>
-            </ul>
-          </section>
-          <section>
-            <h2>None</h2>
-            <ul class=thumbnails role=list>
-              <li>
-                <a href=/package/0>
-                </a>
-              </li>
-            </ul>
-          </section>
+          <header class=catalogue-heading>
+            <h1>Field Catalogue</h1>
+          </header>
+          <nav class=drawer-tabs aria-label='Media categories'>
+            <a href='#Audio'>Audio</a>
+            <a href='#Web'>Web</a>
+            <a href='#Other'>Other</a>
+          </nav>
+          <div class=catalogue-drawer>
+            <section id='Audio' aria-labelledby='label-Audio'>
+              <header class=drawer-rail>
+                <h2 class=inset-label id='label-Audio'>Audio</h2>
+                <span>1 package</span>
+              </header>
+              <ul class=file-cards role=list>
+                <li>
+                  <a class=file-card href=/package/2>
+                    <span class=art-mount aria-hidden=true>
+                      <img alt='' loading=lazy src=/artwork/{fingerprint}/thumbnail>
+                    </span>
+                    <span class=card-label>
+                      <span class=record-number>Package 2</span>
+                      <strong>bar</strong>
+                      <span class=creator>foo</span>
+                    </span>
+                    <span class=card-footer>
+                      <span>0 files</span>
+                      <span>0 B</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+            <section id='Web' aria-labelledby='label-Web'>
+              <header class=drawer-rail>
+                <h2 class=inset-label id='label-Web'>Web</h2>
+                <span>1 package</span>
+              </header>
+              <ul class=file-cards role=list>
+                <li>
+                  <a class=file-card href=/package/1>
+                    <span class=art-mount aria-hidden=true>
+                    </span>
+                    <span class=card-label>
+                      <span class=record-number>Package 1</span>
+                      <strong>baz</strong>
+                    </span>
+                    <span class=card-footer>
+                      <span>0 files</span>
+                      <span>0 B</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+            <section id='Other' aria-labelledby='label-Other'>
+              <header class=drawer-rail>
+                <h2 class=inset-label id='label-Other'>Other</h2>
+                <span>1 package</span>
+              </header>
+              <ul class=file-cards role=list>
+                <li>
+                  <a class=file-card href=/package/0>
+                    <span class=art-mount aria-hidden=true>
+                    </span>
+                    <span class=card-label>
+                      <span class=record-number>Package 0</span>
+                      <strong>Untitled package</strong>
+                    </span>
+                    <span class=card-footer>
+                      <span>0 files</span>
+                      <span>0 B</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </div>
         ",
         fingerprint = Fingerprint::EXAMPLE,
       )),

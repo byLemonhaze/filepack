@@ -1,14 +1,18 @@
-%% if let Some(title) = self.title() {
-<h1>{{ title }}</h1>
+<a class=package-back href=/packages>← Packages</a>
+<section class=package-folder aria-labelledby=package-title>
+  <span class=folder-tab>Package record</span>
+  <h1 id=package-title>{{ self.title().unwrap_or(UNTITLED_PACKAGE) }}</h1>
+%% if self.metadata.as_ref().is_some_and(|metadata| metadata.artwork.is_some()) {
+  <a class=artwork href=/artwork/{{ self.fingerprint }}>
+    <img alt='Package artwork' src=/artwork/{{ self.fingerprint }}/thumbnail width=400 height=400>
+  </a>
 %% }
-%% if let Some(metadata) = &self.metadata {
-%%   if metadata.artwork.is_some() {
-<a class=artwork href=/artwork/{{ self.fingerprint }}>
-  <img src=/artwork/{{ self.fingerprint }}/thumbnail width=400 height=400>
-</a>
-%%   }
-%% }
-{{ Trusted(InfoHtml(&self.info())) }}
+  <div class=package-record>
+    {{ Trusted(InfoHtml(&self.info())) }}
+  </div>
+</section>
+<section class=package-contents aria-labelledby=contents-title>
+  <h2 id=contents-title>Contents</h2>
 %% if let Some(media) = self.metadata.as_ref().and_then(|metadata| metadata.media.as_ref())
 %%   && !matches!(media, Media::Web)
 %% {
@@ -76,3 +80,4 @@
 %% } else {
 {{ Trusted(DirectoryTableHtml(&self.directory)) }}
 %% }
+</section>

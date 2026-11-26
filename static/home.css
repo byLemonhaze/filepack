@@ -1,30 +1,131 @@
-main:has(> p) {
-  display: grid;
-  font-size: max(1rem, 4vmin);
-  place-items: center;
-  text-align: center;
-}
-
-main > p > code {
-  background-color: var(--surface);
-  border-radius: 0.25em;
-  padding: 0.125em;
-  white-space: nowrap;
-}
-
-.thumbnails {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--thumbnail), 1fr));
+.drawer-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding-inline: 0.6rem;
 
   a {
-    aspect-ratio: 1 / 1;
+    background: linear-gradient(#343434, #292929);
+    border: 1px solid #494949;
+    border-bottom: 0;
+    border-radius: 0.45rem 0.45rem 0 0;
+    box-shadow: inset 0 1px #ffffff12;
+    color: var(--text);
+    padding: 0.65rem clamp(0.75rem, 2vw, 1.3rem);
+  }
+}
+
+.catalogue-drawer section + section {
+  border-top: 1px solid var(--border);
+}
+
+.catalogue-drawer section:target .inset-label {
+  border-color: var(--outline);
+}
+
+.drawer-rail > span {
+  font: 0.75rem var(--mono);
+}
+
+.file-cards {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.file-card {
+  align-content: start;
+  background: linear-gradient(115deg, #3b3b3b, #303030);
+  border: 1px solid #565656;
+  border-radius: 0.2rem 0.45rem 0.3rem 0.3rem;
+  box-shadow: inset 0 1px #ffffff12, 0 3px #242424, 0 4px #4c4c4c, 0 7px 9px #0004;
+  color: var(--text);
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: clamp(3.75rem, 7vw, 6.5rem) minmax(0, 1fr);
+  height: 100%;
+  padding: 0.85rem 0.85rem 0;
+
+  &:hover {
+    border-color: #939393;
+    text-decoration: none;
   }
 
+  &:hover strong {
+    text-decoration: underline;
+  }
+}
+
+.art-mount {
+  align-self: start;
+  aspect-ratio: 1;
+  background: #212121;
+  border: 1px solid #191919;
+  border-radius: 0.2rem;
+  box-shadow: inset 0 1px 5px #0008, 0 1px #ffffff20;
+  padding: 0.3rem;
+
   img {
+    display: block;
+    height: 100%;
     object-fit: contain;
+    width: 100%;
+  }
+}
+
+.card-label {
+  display: grid;
+  gap: 0.35rem;
+
+  strong {
+    font: 400 1.25rem/1.15 var(--serif);
   }
 
   .creator {
     color: var(--muted);
+    font-size: 0.875rem;
+  }
+}
+
+.record-number, .card-footer {
+  color: var(--muted);
+  font: 0.75rem/1.4 var(--mono);
+}
+
+.card-footer {
+  border-top: 1px solid #242424;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  padding-block: 0.6rem;
+
+  span:last-child {
+    margin-inline-start: auto;
+  }
+}
+
+@media (width < 68rem) {
+  .file-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 42rem) {
+  .file-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .drawer-tabs {
+    padding-inline: 0;
+
+    a {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0.3rem;
+      margin-bottom: 0.25rem;
+    }
   }
 }

@@ -1,25 +1,50 @@
+<header class=catalogue-heading>
+  <h1>Field Catalogue</h1>
+</header>
 %% if self.packages.is_empty() {
 <p>No packages yet. Upload one with <code>filepack upload</code>.</p>
-%% }
-%% for (section, packages) in self.sections() {
-<section>
-  <h2>{{ section }}</h2>
-  <ul class=thumbnails role=list>
-%%   for package in packages {
-    <li>
-      <a href=/package/{{ package.number }}>
-%%     if package.artwork {
-        <img loading=lazy src=/artwork/{{ package.fingerprint }}/thumbnail>
-%%     }
-      </a>
-%%     if let Some(title) = package.title {
-      <div class=title>{{ title }}</div>
-%%     }
-%%     if let Some(creator) = package.creator {
-      <div class=creator>{{ creator }}</div>
-%%     }
-    </li>
+%% } else {
+%%   let sections = self.sections();
+<nav class=drawer-tabs aria-label='Media categories'>
+%%   for section in sections.keys() {
+  <a href='#{{ section }}'>{{ section }}</a>
 %%   }
-  </ul>
-</section>
+</nav>
+<div class=catalogue-drawer>
+%%   for (section, packages) in sections {
+  <section id='{{ section }}' aria-labelledby='label-{{ section }}'>
+    <header class=drawer-rail>
+      <h2 class=inset-label id='label-{{ section }}'>{{ section }}</h2>
+      <span>{{ Count::new(packages.len(), "package") }}</span>
+    </header>
+    <ul class=file-cards role=list>
+%%     for package in packages {
+      <li>
+        <a class=file-card href=/package/{{ package.number }}>
+          <span class=art-mount aria-hidden=true>
+%%       if package.artwork {
+            <img alt='' loading=lazy src=/artwork/{{ package.fingerprint }}/thumbnail>
+%%       }
+          </span>
+          <span class=card-label>
+            <span class=record-number>Package {{ package.number }}</span>
+            <strong>{{ package.title.unwrap_or(UNTITLED_PACKAGE) }}</strong>
+%%       if let Some(creator) = package.creator {
+            <span class=creator>{{ creator }}</span>
+%%       }
+          </span>
+          <span class=card-footer>
+%%       if let Some(year) = package.year {
+            <span>{{ year }}</span>
+%%       }
+            <span>{{ Count::new(package.totals.files, "file") }}</span>
+            <span>{{ format_size(package.totals.file_size) }}</span>
+          </span>
+        </a>
+      </li>
+%%     }
+    </ul>
+  </section>
+%%   }
+</div>
 %% }
