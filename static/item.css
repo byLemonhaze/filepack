@@ -19,6 +19,48 @@ img {
   object-fit: contain;
 }
 
+/* An image item has a caption immediately after its artwork. */
+main:has(> img + footer) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+
+  > img:not(:fullscreen) {
+    height: 90%;
+    place-self: center;
+    width: 90%;
+  }
+
+  > footer {
+    background: var(--background);
+    border-top: 1px solid var(--border);
+    gap: 1rem;
+    padding-block: 0.625rem;
+    padding-inline: max(clamp(1rem, 3vw, 2.5rem), calc((100% - 80rem) / 2));
+
+    hgroup {
+      column-gap: 1rem;
+      row-gap: 0.2rem;
+    }
+
+    h1 {
+      font: 400 1.25rem/1.2 var(--serif, Georgia, serif);
+    }
+
+    p {
+      flex-wrap: wrap;
+      font-size: 0.8125rem;
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    > a {
+      flex: none;
+      font-size: 0.8125rem;
+      padding: 0.4rem 0.75rem;
+    }
+  }
+}
+
 audio:focus, video:focus {
   outline: none;
 }

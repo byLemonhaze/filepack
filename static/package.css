@@ -139,17 +139,66 @@ time {
 }
 
 .package-record {
+  --label-width: clamp(6rem, 9vw, 8rem);
   min-width: 0;
 
   > dl {
     background: #272727;
     box-shadow: inset 0 1px 5px #0005;
+    margin: 0;
     width: 100%;
+  }
+
+  dl {
+    grid-template-columns: var(--label-width) minmax(0, 1fr);
   }
 
   dt, dd {
     min-width: 0;
-    padding: 0.4rem 0.6rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  dt {
+    align-self: baseline;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  dt::first-letter {
+    text-transform: uppercase;
+  }
+
+  dd {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  dd code {
+    font-size: 0.8125rem;
+  }
+
+  /* Nested records use the same label and value columns as the main record. */
+  div:has(> dd > dl) {
+    display: block;
+
+    > dt {
+      background: #303030;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font: 0.6875rem/1.5 var(--mono);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    > dd {
+      max-width: none;
+      padding: 0;
+    }
+
+    > dd > dl {
+      border: 0;
+      margin: 0;
+    }
   }
 }
 
@@ -185,12 +234,12 @@ time {
     width: min(100%, 18rem);
   }
 
-  .package-record > dl {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .package-record {
+    --label-width: 5.75rem;
 
-  .package-record > dl > div > dt {
-    padding-bottom: 0;
+    dt, dd {
+      padding-inline: 0.55rem;
+    }
   }
 
   .thumbnails figcaption {

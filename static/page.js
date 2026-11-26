@@ -31,3 +31,33 @@ document.addEventListener('keydown', (event) => {
     window.location = link.href;
   }
 });
+
+const listHeading = document.querySelector('.catalogue-heading:has(+ .catalogue-drawer .package-ledger)');
+const switchHost = listHeading || document.querySelector('.file-cards > li');
+
+if (switchHost) {
+  const view = document.createElement('nav');
+  view.className = 'catalogue-view';
+  view.setAttribute('aria-label', 'Package view');
+
+  const search = new URLSearchParams(location.search);
+  const sortParams = new URLSearchParams();
+  for (const key of ['sort', 'order']) {
+    if (search.has(key)) sortParams.set(key, search.get(key));
+  }
+
+  for (const [name, href] of [['Covers', '/'], ['List', '/packages']]) {
+    const current = name === (listHeading ? 'List' : 'Covers');
+    const segment = document.createElement(current ? 'span' : 'a');
+    segment.textContent = name;
+    if (current) {
+      segment.setAttribute('aria-current', 'page');
+    } else {
+      segment.href = sortParams.size ? href + '?' + sortParams : href;
+      segment.setAttribute('aria-label', name === 'List' ? 'List, sort packages' : 'Covers, browse artwork');
+    }
+    view.append(segment);
+  }
+  if (listHeading) listHeading.append(view);
+  else switchHost.prepend(view);
+}

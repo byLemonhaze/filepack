@@ -113,3 +113,10 @@
     }
   }
 }
+
+
+@media (width < 760px) {
+  .catalogue main {
+    padding: 0.875rem clamp(0.6rem, 3vw, 1rem) 2rem;
+  }
+}
