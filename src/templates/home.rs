@@ -104,9 +104,6 @@ mod tests {
       .to_string(),
       unindent(
         "
-          <header class=catalogue-heading>
-            <h1>Field Catalogue</h1>
-          </header>
           <p>No packages yet. Upload one with <code>filepack upload</code>.</p>
         ",
       ),
@@ -157,9 +154,6 @@ mod tests {
       .to_string(),
       unindent(&format!(
         "
-          <header class=catalogue-heading>
-            <h1>Field Catalogue</h1>
-          </header>
           <div class=drawer-tabs role=group aria-label='Filter packages by media type' hidden>
             <button type=button data-category='' aria-pressed=true>All Types <span>3</span></button>
             <button type=button data-category='Audio' aria-pressed=false>Audio <span>1</span></button>
