@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filepack · Original and proposed screens</title><style>
+*{box-sizing:border-box}html{color-scheme:dark}body{background:#171818;color:#f0ede7;margin:0;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1540px;margin:auto;padding:26px clamp(14px,3vw,52px) 50px}header{border-bottom:1px solid #444543;padding-bottom:18px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:0}h1{font-size:clamp(26px,3vw,44px)}h2{font-size:clamp(22px,2vw,32px)}p{margin:6px 0;color:#c4c4be}a{color:inherit;text-underline-offset:4px}
+nav{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}nav a,.device button,select{background:#242626;color:inherit;border:1px solid #474947;border-radius:5px;font:inherit;padding:5px 10px}nav a{font-size:.9rem;text-decoration:none}
+nav a[aria-current=page],.device button[aria-pressed=true]{background:#e7e4dc;color:#1b1c1b;border-color:#e7e4dc}
+.controls,.info{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}.controls{margin:19px 0}.device{display:flex;gap:5px}.device button{cursor:pointer}.controls label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#d1d1cb}select{max-width:100%;color:#f4f1ec}.info a{font-size:.9rem}
+figure{margin:0}figure p{margin:8px 0 15px}figure img{display:block;width:auto;height:auto;max-width:100%;margin:auto}
+figure a.image{display:block;background:#1c1c1c;border:1px solid #434543;border-radius:7px;overflow:hidden}figure[data-device=mobile]{max-width:850px;margin-inline:auto}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #c0d6ff;outline-offset:3px}nav a:hover,.device button:hover{border-color:#eee}
+@media(max-width:600px){main{padding-top:16px}.controls{align-items:flex-start;flex-direction:column;gap:10px}.controls label{font-size:.9rem}.device button,select{font-size:.9rem}nav a{padding:4px 8px}.info{gap:6px}.info a{font-size:.8rem}}
+</style></head><body><main>
+<header><h1>Filepack UI proposal</h1><p>Original on the left. Proposed Field Catalogue on the right.</p><nav aria-label="Key comparisons"><a href="#catalogue/mobile" data-screen="catalogue">Catalogue</a><a href="#packages/mobile" data-screen="packages">Package index</a><a href="#hasui/desktop" data-screen="hasui">Package record</a><a href="#metadata/desktop" data-screen="metadata">Metadata</a><a href="#image-viewer/desktop" data-screen="image-viewer">Image viewer</a></nav></header>
+<div class="controls"><label>All screens <select id="screen"><optgroup label="Browse"><option value="packages">Package index</option><option value="catalogue">Catalogue</option><option value="image-filter">Browse images</option><option value="sorted-packages">Package index by size</option></optgroup><optgroup label="Package records"><option value="hasui">Kawase Hasui Print Collection</option><option value="reno">Reno Balloon Race 2006</option><option value="metadata">Reno metadata</option><option value="hasui-metadata">Hasui metadata</option><option value="media-details">Video media details</option></optgroup><optgroup label="Viewers"><option value="image-viewer">Image viewer</option><option value="video-player">Video player</option><option value="audio-player">Audio player</option><option value="reader">Text reader</option></optgroup><optgroup label="Contents"><option value="audio-contents">Album track list</option><option value="image-contents">Print collection contents</option><option value="video-contents">Video contents</option><option value="text-contents">Book contents</option><option value="web-contents">Web package contents</option></optgroup><optgroup label="Files and other screens"><option value="files-directory">Package directory</option><option value="history">Revision history</option><option value="signed-package">Signed package</option><option value="signing-key">Public signing key</option><option value="file-index">File index</option><option value="missing-page">Missing page</option><option value="keyboard-help">Keyboard shortcuts</option></optgroup></select></label>
+<div class="device" role="group" aria-label="Capture size"><button type="button" data-device="mobile" aria-pressed="true">Phone · 320 px</button><button type="button" data-device="390" aria-pressed="false">Phone · 390 px</button><button type="button" data-device="desktop" aria-pressed="false">Desktop · 1440 px</button></div></div>
+<figure data-device="mobile"><figcaption><div class="info"><h2 id="title">Catalogue</h2><a id="full" href="comparisons/catalogue-mobile.jpg" target="_blank" rel="noopener">Open full size ↗</a></div>
+<p id="caption">The same 21 packages in their published order. On desktop, each card gives more space to the cover beside its title. On phones, Covers opens at Audio and List opens the sortable index.</p></figcaption><a class="image" aria-label="Open full-size comparison" href="comparisons/catalogue-mobile.jpg" target="_blank" rel="noopener"><img id="pair" src="comparisons/catalogue-mobile.jpg" alt="Catalogue at 320 px. Live Filepack on the left and proposed on the right."></a><p id="source" style="font-size:.82rem;margin-top:10px">Live filepack.com and a local rendering of the same 21 public packages.</p></figure>
+</main><script type="application/json" id="entries">{"packages": {"title": "Package index", "caption": "The same public package index. The phone List view lets you sort by title, creator, year, media, files or size. Tap Covers to return to the artwork."}, "catalogue": {"title": "Catalogue", "caption": "The same 21 packages in their published order. On desktop, each card gives more space to the cover beside its title. On phones, Covers opens at Audio and List opens the sortable index."}, "image-filter": {"title": "Browse images", "caption": "The five Image packages. On phones, both views start at the Image heading. On desktop, the proposal has its Image filter selected."}, "sorted-packages": {"title": "Package index by size", "caption": "The same packages sorted by size in both versions."}, "hasui": {"title": "Kawase Hasui Print Collection", "caption": "Compare the artwork, how the long title wraps, and where the record begins."}, "reno": {"title": "Reno Balloon Race 2006", "caption": "Artwork and record in context."}, "metadata": {"title": "Reno metadata", "caption": "Mike Posehn created the work. Casey Rodarmor created the package. Compare how the two credits and the rights status read in each layout."}, "hasui-metadata": {"title": "Hasui metadata", "caption": "Compare the publisher, rights, source link and package identifiers in the full record."}, "media-details": {"title": "Video media details", "caption": "Filepack’s technical metadata for the Reno video."}, "image-viewer": {"title": "Image viewer", "caption": "The May 1930 Fortune cover gains space around its edges. Its title, collection and download link sit beneath the image."}, "video-player": {"title": "Video player", "caption": "Reno Balloon Race 2006."}, "audio-player": {"title": "Audio player", "caption": "The Dark Glow of the Mountains."}, "reader": {"title": "Text reader", "caption": "Introduction to Kwaidan."}, "audio-contents": {"title": "Album track list", "caption": "Titles and durations."}, "image-contents": {"title": "Print collection contents", "caption": "The same collection, starting at the Contents heading."}, "video-contents": {"title": "Video contents", "caption": "Poster and duration."}, "text-contents": {"title": "Book contents", "caption": "Linked chapters."}, "web-contents": {"title": "Web package contents", "caption": "Directory entries for the Filepack Book."}, "files-directory": {"title": "Package directory", "caption": "Files and download links."}, "history": {"title": "Revision history", "caption": "The Reno package revision."}, "signed-package": {"title": "Signed package", "caption": "Local test package with a signature and no cover."}, "signing-key": {"title": "Public signing key", "caption": "Public verification information for the local test package."}, "file-index": {"title": "File index", "caption": "Files in the local review database."}, "missing-page": {"title": "Missing page", "caption": "The local 404 view."}, "keyboard-help": {"title": "Keyboard shortcuts", "caption": "Keyboard shortcuts open over the catalogue."}}</script><script>
+const screens=JSON.parse(document.querySelector('#entries').textContent);
+const select=document.querySelector('#screen');
+const image=document.querySelector('#pair');
+const full=document.querySelector('#full');
+let current, openedURL;
+function display(){
+  let [key,device]=location.hash.slice(1).split('/');
+  if(!screens[key])key='catalogue';
+  if(device!=='desktop' && device!=='mobile' && !(key==='catalogue' && device==='390'))device='mobile';
+  current={key,device};
+  const s=screens[key];
+  const phoneWidth=['catalogue','image-filter','keyboard-help'].includes(key)?320:390;
+  const width=device==='desktop'?1440:device==='390'?390:phoneWidth;
+  document.querySelector('button[data-device="mobile"]').textContent='Phone · '+phoneWidth+' px';
+  document.querySelector('button[data-device="390"]').hidden=key!=='catalogue';
+  const file=s[device]||('comparisons/'+key+'-'+device+'.jpg');
+  document.querySelector('figure').dataset.device=device==='desktop'?'desktop':'mobile';
+  document.querySelector('#title').textContent=s.title;
+  document.querySelector('#caption').textContent=s.caption;
+  const live=['catalogue','image-filter','keyboard-help','packages','sorted-packages'].includes(key);
+  const provenance=live?'Live filepack.com and a local rendering of the same 21 public packages.':'Both layouts use the local sample database and its package numbers.';
+  document.querySelector('#source').textContent=provenance+' Captured in a browser at '+width+' CSS px.';
+  image.src=file;
+  image.alt=s.title+' at '+width+' px. Original Filepack on the left and proposed Field Catalogue on the right.';
+  if(openedURL){URL.revokeObjectURL(openedURL);openedURL=null}
+  if(file.startsWith('data:')){
+    const binary=atob(file.slice(file.indexOf(',')+1));
+    const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+    openedURL=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));
+  }
+  full.href=image.parentElement.href=openedURL||file;
+  select.value=key;
+  document.querySelectorAll('button[data-device]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.device===device)));
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.screen===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+select.addEventListener('change',()=>location.hash=select.value+'/'+current.device);
+document.querySelectorAll('button[data-device]').forEach(b=>b.addEventListener('click',()=>location.hash=current.key+'/'+b.dataset.device));
+window.addEventListener('hashchange',display);display();
+</script></body></html>
